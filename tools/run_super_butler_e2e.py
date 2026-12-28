@@ -17,6 +17,7 @@
 用法：
   python tools/run_super_butler_e2e.py
   python tools/run_super_butler_e2e.py --upstream ..\\xianyu-super-butler --url http://127.0.0.1:8081
+  python tools/run_super_butler_e2e.py --report-dir reports   # 显式写入仓库 reports/；默认写系统临时目录
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import datetime
@@ -193,6 +195,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="avatar",
                     help="avatar=config.json 示例店（让价关）；allow=让价开 10（插件需以让价 on 的配置启动）")
     ap.add_argument("--accounts", default="", help="逗号分隔的账号 cookie_id（默认用内存桩，不读写上游数据库）")
+    ap.add_argument("--report-dir", default=str(Path(tempfile.gettempdir()) / "xianyu-e2e-reports"),
+                    help="报告输出目录（默认系统临时目录，避免污染仓库 reports/）")
     args = ap.parse_args(argv)
     cases = SCENARIOS[args.scenario]
 
@@ -288,7 +292,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     print("\n端到端联调：通过 %d / %d" % (passed, len(rows)))
 
     # 写报告
-    report_dir = ROOT / "reports"
+    report_dir = Path(args.report_dir).expanduser()
     report_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
     md_path = report_dir / ("e2e-super-butler-%s-%s.md" % (args.scenario, ts))
