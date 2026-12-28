@@ -303,7 +303,7 @@ config.example.json             配置模板
 
 ## 致谢与上游关系
 
-- 对接目标：[23Star/xianyu-super-butler](https://github.com/23Star/xianyu-super-butler)（AGPL-3.0，基于 [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply)）。
+- 感谢 [@23Star](https://github.com/23Star) 创作的对接目标 [xianyu-super-butler](https://github.com/23Star/xianyu-super-butler)（AGPL-3.0；其上游为 [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply)，同样感谢原作者）。
 - 议价方法、自检口径沿用自作者本人的 **AI接单助手** 项目（议价方案 v1.3）。
 - 闲鱼语气规则与拟人化写作/评测思路参考了 [fancyboi999/goofish-cli](https://github.com/fancyboi999/goofish-cli)（Apache-2.0，闲鱼回复语气指南）与 [Eas00000n/persona-loop](https://github.com/Eas00000n/persona-loop)（MIT，人设写作与评测方法）；仅借鉴规则与方法，未复制其代码或脚本，相关版权与许可归原作者所有。
 - 合规敏感词分类思路参考了社区项目 [astrbot_plugin_xianyu_compliance](https://github.com/WolfeOvO/astrbot_plugin_xianyu_compliance) 与 [xianyu-assistant](https://github.com/liangdabiao/xianyu-assistant)，未复制其代码。
