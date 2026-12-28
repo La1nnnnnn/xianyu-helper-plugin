@@ -1,0 +1,67 @@
+{
+  "id": "handwriting",
+  "note": "手写书法相框：让价开 8 元（可让 min(8, 88−75, 8.8) = 8），需求更改关",
+  "payload": {
+    "item_title": "手写书法相框",
+    "item_price": "88",
+    "item_desc": "毛笔手写书法相框，含实木相框。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 10
+  },
+  "config": {
+    "shop": {
+      "name": "手写书法相框",
+      "reply_style": "温和",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 88,
+      "bargain_floor": 75,
+      "concession": {
+        "option": "on",
+        "amount": 8
+      },
+      "price_list": [
+        {
+          "name": "书法相框",
+          "spec": "毛笔手写",
+          "price": 88,
+          "includes": "含 1 次修改",
+          "floor": 75
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "毛笔手写",
+        "time": "约 1 小时",
+        "process": "先确认书写内容再落笔",
+        "material": "宣纸+实木相框",
+        "revisions": "含 1 次修改",
+        "cases": "已写 200 多幅",
+        "after_sale": "7 天可补字"
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}
