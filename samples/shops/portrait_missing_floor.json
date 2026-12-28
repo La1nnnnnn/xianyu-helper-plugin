@@ -1,0 +1,66 @@
+{
+  "id": "portrait_missing_floor",
+  "note": "同 portrait，但未设底线、未配置价值素材（DS-16）：不让价、话术不得出现任何数字",
+  "payload": {
+    "item_title": "头像定制 基础款",
+    "item_price": "120",
+    "item_desc": "手绘头像定制。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 10
+  },
+  "config": {
+    "shop": {
+      "name": "定制头像（缺底线）",
+      "reply_style": "温和",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 120,
+      "bargain_floor": null,
+      "concession": {
+        "option": "off",
+        "amount": 10
+      },
+      "price_list": [
+        {
+          "name": "头像定制",
+          "spec": "基础款",
+          "price": 120,
+          "includes": "含 2 次修改"
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "",
+        "time": "",
+        "process": "",
+        "material": "",
+        "revisions": "",
+        "cases": "",
+        "after_sale": ""
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}

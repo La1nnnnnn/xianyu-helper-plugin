@@ -1,0 +1,108 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8081,
+    "auth_token": ""
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "api_key": "",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0.9,
+    "timeout_seconds": 10.0,
+    "request_budget_seconds": 22.0,
+    "max_tokens": 600
+  },
+  "shop": {
+    "name": "示例小店",
+    "reply_style": "温和",
+    "max_chars": 120,
+    "forbidden_words": [
+      "微信",
+      "加V",
+      "绝对",
+      "百分百"
+    ],
+    "current_quote": 120,
+    "bargain_floor": 100,
+    "concession": {
+      "option": "off",
+      "amount": 10
+    },
+    "price_list": [
+      {
+        "name": "头像定制",
+        "spec": "基础款",
+        "price": 120,
+        "includes": "含 2 次修改",
+        "floor": 100
+      },
+      {
+        "name": "半身插画",
+        "spec": "",
+        "price": 180,
+        "includes": "含 2 次修改"
+      }
+    ],
+    "discount_tiers": [
+      {
+        "name": "老客优惠",
+        "condition": "老客户复购",
+        "benefit": "立减 10 元"
+      }
+    ],
+    "value_assets": {
+      "craft": "手工绘制，防水不掉色",
+      "time": "单张耗时 3 小时",
+      "process": "先出草稿确认，再上色成稿",
+      "material": "300g 水彩纸",
+      "revisions": "含 2 次修改",
+      "cases": "已交付 60 多张头像",
+      "after_sale": "成稿后 7 天内可免费微调"
+    },
+    "revision_rules": {
+      "enabled": false,
+      "included_revisions": 2,
+      "extra_revision_fee": 20,
+      "approximate_state": true
+    }
+  },
+  "capabilities": {
+    "negotiation": true,
+    "requirement_analysis": true,
+    "requirement_change": false,
+    "general": true
+  },
+  "review_agent": {
+    "enabled": false,
+    "timeout_seconds": 5.0
+  },
+  "fallback": {
+    "negotiation": "您好，价格这边我确认一下再回复您～",
+    "requirement_analysis": "您好，您的需求我先记下了，确认一下细节后回复您～",
+    "requirement_change": "您好，修改的事我确认一下再回复您～",
+    "general": "您好，稍等我确认一下再回复您～"
+  },
+  "super_butler_compat": {
+    "max_chars": 300,
+    "avoid_markers": [
+      "议价设置",
+      "最大议价轮数",
+      "最大优惠",
+      "最低可接受价格",
+      "安全边界",
+      "系统提示",
+      "我们需要理解",
+      "我们需要根据",
+      "让我们梳理",
+      "以卖家身份",
+      "我们是客服助手",
+      "对话历史"
+    ]
+  },
+  "logging": {
+    "db_path": "data/guard.db",
+    "store_text": false
+  }
+}

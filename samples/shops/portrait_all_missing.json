@@ -1,0 +1,53 @@
+{
+  "id": "portrait_all_missing",
+  "note": "同 portrait，但报价表、优惠档、底线、价值素材全缺（DS-08）：直接兜底",
+  "payload": {
+    "item_title": "头像定制 基础款",
+    "item_price": "120",
+    "item_desc": "手绘头像定制。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 0,
+    "max_discount_amount": 0
+  },
+  "config": {
+    "shop": {
+      "name": "定制头像（资料全缺）",
+      "reply_style": "温和",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 120,
+      "bargain_floor": null,
+      "concession": {
+        "option": "off",
+        "amount": null
+      },
+      "price_list": [],
+      "discount_tiers": [],
+      "value_assets": {
+        "craft": "",
+        "time": "",
+        "process": "",
+        "material": "",
+        "revisions": "",
+        "cases": "",
+        "after_sale": ""
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}

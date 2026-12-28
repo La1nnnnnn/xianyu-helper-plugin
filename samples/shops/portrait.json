@@ -1,0 +1,67 @@
+{
+  "id": "portrait",
+  "note": "定制头像：让价关，需求更改关",
+  "payload": {
+    "item_title": "头像定制 基础款",
+    "item_price": "120",
+    "item_desc": "手绘头像定制，先出草稿确认再上色成稿。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 10
+  },
+  "config": {
+    "shop": {
+      "name": "定制头像",
+      "reply_style": "温和",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 120,
+      "bargain_floor": 100,
+      "concession": {
+        "option": "off",
+        "amount": 10
+      },
+      "price_list": [
+        {
+          "name": "头像定制",
+          "spec": "基础款",
+          "price": 120,
+          "includes": "含 2 次修改",
+          "floor": 100
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "手工绘制，防水不掉色",
+        "time": "单张耗时 3 小时",
+        "process": "先出草稿确认，再上色成稿",
+        "material": "300g 水彩纸",
+        "revisions": "含 2 次修改",
+        "cases": "已交付 60 多张头像",
+        "after_sale": "成稿后 7 天内可免费微调"
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}

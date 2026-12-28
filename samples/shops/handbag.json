@@ -1,0 +1,68 @@
+{
+  "id": "handbag",
+  "note": "手作布艺包（工艺书包）：让价关，需求更改开（含 2 次修改，超出补 30 元）",
+  "payload": {
+    "item_title": "手作布艺包 工艺书包",
+    "item_price": "168",
+    "item_desc": "手作布艺包，手工裁布缝制，先确认布料花色再裁剪。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 15
+  },
+  "config": {
+    "shop": {
+      "name": "手作布艺包（工艺书包）",
+      "reply_style": "温和",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 168,
+      "bargain_floor": 140,
+      "concession": {
+        "option": "off",
+        "amount": 15
+      },
+      "price_list": [
+        {
+          "name": "工艺书包",
+          "spec": "手作布艺",
+          "price": 168,
+          "includes": "含 2 次修改",
+          "floor": 140
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "手工裁布缝制",
+        "time": "单只耗时约 4 小时",
+        "process": "先确认布料花色再裁剪",
+        "material": "棉麻帆布+合金拉链",
+        "revisions": "含 2 次修改",
+        "cases": "已交付 80 多只",
+        "after_sale": "成品 30 天内开线免费修"
+      },
+      "revision_rules": {
+        "enabled": true,
+        "included_revisions": 2,
+        "extra_revision_fee": 30,
+        "approximate_state": true
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": true,
+      "general": true
+    }
+  }
+}

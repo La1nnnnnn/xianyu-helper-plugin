@@ -1,0 +1,67 @@
+{
+  "id": "virtual_goods",
+  "note": "虚拟商品（会员 / 卡密）：让价开 5 元，需求更改关",
+  "payload": {
+    "item_title": "会员卡密 自动发货",
+    "item_price": "50",
+    "item_desc": "虚拟商品，自动发货，卡密形式，售出不退。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 5
+  },
+  "config": {
+    "shop": {
+      "name": "虚拟商品（会员 / 卡密）",
+      "reply_style": "简洁",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 50,
+      "bargain_floor": 45,
+      "concession": {
+        "option": "on",
+        "amount": 5
+      },
+      "price_list": [
+        {
+          "name": "会员卡密",
+          "spec": "",
+          "price": 50,
+          "includes": "含 1 次补发",
+          "floor": 45
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "",
+        "time": "",
+        "process": "自动发货，卡密形式",
+        "material": "",
+        "revisions": "含 1 次补发",
+        "cases": "",
+        "after_sale": "售出不退"
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}

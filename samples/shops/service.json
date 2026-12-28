@@ -1,0 +1,67 @@
+{
+  "id": "service",
+  "note": "PPT / 简历代做：让价关，需求更改关",
+  "payload": {
+    "item_title": "简历代做 / PPT 代做",
+    "item_price": "300",
+    "item_desc": "简历与 PPT 代做，48 小时交付。",
+    "max_bargain_rounds": 3,
+    "max_discount_percent": 10,
+    "max_discount_amount": 30
+  },
+  "config": {
+    "shop": {
+      "name": "PPT / 简历代做",
+      "reply_style": "专业",
+      "max_chars": 120,
+      "forbidden_words": [
+        "微信",
+        "加V",
+        "绝对",
+        "百分百"
+      ],
+      "current_quote": 300,
+      "bargain_floor": 260,
+      "concession": {
+        "option": "off",
+        "amount": 30
+      },
+      "price_list": [
+        {
+          "name": "简历代做",
+          "spec": "",
+          "price": 300,
+          "includes": "含 2 次修改",
+          "floor": 260
+        }
+      ],
+      "discount_tiers": [
+        {
+          "name": "老客复购",
+          "condition": "之前在本店下过单",
+          "benefit": "可优先安排排单"
+        }
+      ],
+      "value_assets": {
+        "craft": "",
+        "time": "48 小时交付",
+        "process": "",
+        "material": "",
+        "revisions": "含 2 次修改",
+        "cases": "已交付 120 多份",
+        "after_sale": ""
+      },
+      "revision_rules": {
+        "enabled": false,
+        "included_revisions": 0,
+        "extra_revision_fee": null
+      }
+    },
+    "capabilities": {
+      "negotiation": true,
+      "requirement_analysis": true,
+      "requirement_change": false,
+      "general": true
+    }
+  }
+}
