@@ -49,11 +49,43 @@ DeepSeek 生成 JSON（只输出一条要发给买家的回复）
 决策留痕（本地 SQLite，默认只记元数据）
 ```
 
-## 快速开始
+## 快速开始（第一次使用看这里）
 
-### 1. 安装并启动
+先准备好两样东西：
 
-需要 Python 3.11+。
+1. **Python 3.11 或更高版本**：到 https://www.python.org/downloads/ 下载安装，Windows 安装时记得勾选 **Add python.exe to PATH**。
+2. **一个模型 API Key**：默认用 DeepSeek（`DEEPSEEK_API_KEY`）。
+
+并且确认 super-butler 已经能正常登录和收发消息。
+
+### 第 1 步：启动插件（Windows 推荐）
+
+1. 下载本仓库：可以用 `git clone https://github.com/La1nnnnnn/xianyu-helper-plugin.git`，或在 GitHub 页面点 **Code → Download ZIP** 后解压。
+2. 双击项目根目录的 **`start.bat`**。
+   - 第一次会自动创建运行环境、安装依赖（需要 1–2 分钟）。
+   - 然后弹出中文设置向导，按提示填写：
+     - DeepSeek API Key
+     - 当前报价、最低能接受的价格
+     - 是否允许让价、最多让多少
+     - 至少一条真实卖点（例如成色、配件、发货时间、售后）
+   - 不知道的可以直接按回车使用默认值；卖点请写真实情况，插件只会按你写的内容回复。
+3. 看到窗口显示 `http://127.0.0.1:8081` 后，**不要关闭这个窗口**（关闭窗口插件就停了）。
+
+以后每次使用：直接双击 `start.bat`，不再需要重新配置。
+
+要修改店铺资料、报价、卖点或 Key：
+
+```powershell
+python setup_wizard.py
+```
+
+或者直接编辑本机的 `config.json`。
+
+> `config.json` 已加入 `.gitignore`，不会提交到仓库；向导填写的 API Key 也只保存在你本机。
+
+### 第 1 步（其他系统 / 手动启动）
+
+macOS、Linux 或想自己控制命令行的用户：
 
 ```powershell
 cd xianyu助手插件
@@ -71,7 +103,47 @@ python app.py
 - 决策查询：`GET /decisions?limit=20`
 - OpenAI 兼容端点：`POST /v1/chat/completions`（仅非流式；传 `stream=true` 会返回 HTTP 400 并说明不支持）
 
-### 2. 填写店铺资料
+### 第 2 步：在 super-butler 里接入
+
+打开 super-butler 的「人工智能回复」（每个账号可单独设置），保存：
+
+| 设置项 | 填什么 |
+| --- | --- |
+| `base_url` / 接口地址 | `http://127.0.0.1:8081/v1`（super-butler 跑在 Docker 里时，填 `http://host.docker.internal:8081/v1`） |
+| `api_key` / API Key | 填 `xianyu-guard`；如果插件配置了 `server.auth_token`，填同一个 token |
+| `model` / 模型名称 | 填 `xianyu-guard`（插件不校验这个名字，实际模型用 `config.json` 里的 `llm.model`） |
+
+**必看的两个 super-butler 设置：**
+
+- **最大议价轮数 `max_bargain_rounds`**：默认是 3，会在插件之前拦截价格类消息。买家多问几次“多少钱/便宜点”就会被上游直接固定拒绝，插件收不到请求；接入插件时请把它调高到足够大（例如 50）或关闭。
+- **最大优惠百分比 / 最大优惠金额**：要和你填写的底线、让价幅度对齐；插件会把实际可让金额再压在上游上限以内，避免上游发后底价校验把回复整条替换掉。
+
+保存后，用 super-butler 里的「回复测试」发一句 **“这个多少钱”** 或 **“能便宜点吗”**；收到正常回复就说明链路通了。
+
+### 第 3 步：确认插件状态
+
+浏览器打开或命令行访问：
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8081/health
+```
+
+重点看 `llm_configured`：`true` 表示模型 Key 已生效；`false` 表示 Key 没填对，此时所有回复都会走兜底。
+
+### 常见问题
+
+- **super-butler 报 502，插件日志里却没有请求**：Windows 系统代理把 `127.0.0.1` 也代理了。启动 super-butler 前在同一终端执行（或关闭系统代理）：
+
+```powershell
+$env:NO_PROXY = "127.0.0.1,localhost,::1"
+```
+
+- **页面能打开但回复总是固定拒绝话术**：检查 super-butler 的「最大议价轮数」是否太小，以及最大优惠金额/比例是否和插件配置冲突。
+- **想改配置**：运行 `python setup_wizard.py` 重新填写，或直接编辑 `config.json` 后重启 `start.bat`。
+
+---
+
+## 高级配置（可选）
 
 复制 `config.example.json` 为 `config.json`（已在 `.gitignore` 中，不会进仓库），按你的店填 `shop`：
 
@@ -100,26 +172,6 @@ python app.py
 | `super_butler_compat.max_chars` | 默认 300（super-butler 会截断到 300 字） |
 | `super_butler_compat.avoid_markers` | super-butler 会整条丢弃回复的标记词（与它 `ai_reply_engine._REASONING_MARKERS` 对齐） |
 | `logging.db_path` / `store_text` | 决策日志 SQLite 路径；`store_text` 默认 false（不存买家消息与回复原文，开启后两者都只存脱敏版本） |
-
-### 3. 在 super-butler 里接入
-
-打开 super-butler 的「人工智能回复」（每个账号可单独设置）：
-
-| 设置项 | 填什么 |
-| --- | --- |
-| `base_url` | `http://127.0.0.1:8081/v1`（super-butler 跑在 Docker 里时，填它能访问到本机的地址，如 `http://host.docker.internal:8081/v1`） |
-| `api_key` | 任意非空值（super-butler 会校验非空）；若插件配置了 `server.auth_token`，填同一个 token |
-| `model` | 任意值，如 `xianyu-guard`（插件不校验，实际模型用 `config.json` 里的 `llm.model`） |
-
-保存后可用 super-butler 里的 AI 测试功能试一条消息。**super-butler 的议价设置（最大优惠百分比 / 最大优惠金额）请与 `config.json` 的底线、让价幅度对齐**——插件会把实际可让金额再压在它的上限以内，以免它发出后的底价硬校验把回复替换成固定拒绝话术。
-
-> super-butler 的发后硬校验（`ai_reply_engine._lowest_price_in`）会在议价意图（`detect_intent == "price"`，如消息含“便宜 / 价格 / 砍价 / 包邮 / 少点”等）时取回复里所有 `≥10` 的数字的最小值，若低于它算出的底价，就把**整条回复**替换成固定拒绝话术。因此诸如“48 小时交付”“已交付 120 多份”“已交付 60 多张”这类非价格数字也会误伤：插件对议价意图的回复会主动避开全部阿拉伯数字（提示词 + 自检 + 验收器都按此口径）。
-
-> **本机系统代理的坑（实测）**：Windows 开着系统代理（本地 HTTP 代理）时，super-butler 用的 OpenAI SDK（httpx）会把发往 `127.0.0.1:8081` 的请求也交给代理，表现为 super-butler 报 502、插件日志里却看不到任何请求。启动 super-butler 前在同一个终端设置 `NO_PROXY`，或关闭系统代理 / 把 `127.0.0.1`、`localhost` 加入绕过列表：
->
-> ```powershell
-> $env:NO_PROXY = "127.0.0.1,localhost,::1"
-> ```
 
 ## 三项能力（+ 通用兜底）
 
